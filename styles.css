@@ -552,6 +552,7 @@ main { position: relative; z-index: 1; }
 .mis__done { grid-area: done; padding: 26px 30px 28px; margin-right: 8%; rotate: 1.4deg; }
 .mis__done::before { background: var(--blanco); }
 .mis__done { color: var(--negro); }
+.mis__done a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .mis__list { margin-top: 16px; }
 .mis__list b { color: var(--rojo); }
 .mis__proj { grid-area: proj; }
