@@ -517,6 +517,7 @@
     A.animate($$('.mis__inputs li', panel), { scale: [0, 1], duration: 240, delay: A.stagger(80, { start: 640 }), ease: 'outBack(2.6)' });
     A.animate($('.mis__done', panel), { translateY: ['40vh', '0vh'], duration: 400, delay: 360, ease: 'outBack(1.4)' });
     A.animate($('.mis__stamp', panel), { scale: [3.4, 1], opacity: [0, 1], rotate: [30, 10], duration: 200, delay: 1300, ease: 'in(3)' });
+    A.animate($$('.mis__job', panel), { translateY: ['40vh', '0vh'], duration: 400, delay: A.stagger(90, { start: 480 }), ease: 'outBack(1.4)' });
     animateChart(900);
   }
 
@@ -856,11 +857,6 @@
       }, { threshold: 0.4 });
       autos.forEach((v) => io.observe(v));
     }
-    const tc = $('#mission-tc'), sim = $('.mission video');
-    sim.addEventListener('timeupdate', () => {
-      const s = Math.floor(sim.currentTime);
-      tc.textContent = `T+ ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-    });
     $$('.media').forEach((btn) => btn.addEventListener('click', () => {
       if (!btn.classList.contains('is-empty')) openLightbox(btn.dataset.src, btn);
     }));

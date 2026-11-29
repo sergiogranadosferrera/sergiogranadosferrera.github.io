@@ -513,7 +513,7 @@ main { position: relative; z-index: 1; }
 .mis {
   display: grid;
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-  grid-template-areas: "target report" "done report";
+  grid-template-areas: "target report" "done report" "proj proj";
   gap: 48px 52px;
   align-items: start;
   max-width: 1300px;
@@ -552,6 +552,16 @@ main { position: relative; z-index: 1; }
 .mis__done { grid-area: done; padding: 26px 30px 28px; margin-right: 8%; rotate: 1.4deg; }
 .mis__done::before { background: var(--blanco); }
 .mis__done { color: var(--negro); }
+.mis__list { margin-top: 16px; }
+.mis__list b { color: var(--rojo); }
+.mis__proj { grid-area: proj; }
+.mis__jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 34px 40px; align-items: start; }
+.mis__job { position: relative; isolation: isolate; padding: 24px 28px 28px; color: var(--negro); rotate: -1deg; }
+.mis__job:nth-child(2) { rotate: 1.2deg; margin-top: 30px; }
+.mis__job:nth-child(3) { rotate: -.6deg; }
+.mis__job::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--blanco); clip-path: var(--cut-a); }
+.mis__job:nth-child(2)::before { clip-path: var(--cut-d); }
+.mis__tools { margin-top: 6px; font-size: 15px; }
 .mis__stamp {
   position: absolute; right: -14px; top: -22px;
   padding: 4px 14px;
@@ -561,28 +571,6 @@ main { position: relative; z-index: 1; }
   font-size: clamp(20px, 2vw, 28px); text-transform: uppercase;
   rotate: 10deg;
 }
-
-/* pantalla del informe */
-.mission { position: relative; }
-.mission__head {
-  position: relative; z-index: 2;
-  display: inline-flex; align-items: center; gap: 12px;
-  margin-left: 20px; translate: 0 12px;
-  padding: 7px 16px;
-  background: var(--negro); color: var(--blanco);
-  transform: skewX(var(--skew)) rotate(-2deg);
-  font-size: 16px;
-}
-.mission__rec { width: 12px; height: 12px; border-radius: 50%; background: var(--rojo); }
-.motion .mission__rec { animation: rec 1s steps(1) infinite; }
-@keyframes rec { 50% { opacity: 0; } }
-.mission__tc { color: var(--rojo); font-variant-numeric: tabular-nums; }
-.mission__screen { width: 100%; aspect-ratio: 16 / 9; box-shadow: 0 0 0 6px var(--blanco), 14px 14px 0 6px var(--negro); rotate: -.8deg; }
-.mission__screen video { object-fit: contain; }
-.mission__screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 5px); }
-.mission__corner { position: absolute; z-index: 1; width: 40px; height: 40px; border: 0 solid var(--rojo); pointer-events: none; }
-.mission__corner--tl { top: 14px; left: 14px; border-top-width: 6px; border-left-width: 6px; }
-.mission__corner--br { right: 14px; bottom: 14px; border-bottom-width: 6px; border-right-width: 6px; }
 
 .chart-card { margin-top: 34px; padding: 20px 26px; background: var(--negro); clip-path: var(--cut-a); rotate: 1deg; }
 .chart { display: block; width: 100%; height: auto; overflow: visible; }
@@ -699,6 +687,8 @@ html:not(.js) .lang[data-lv="B1"] i:nth-child(-n+3),
 .card h3 { font-size: clamp(21px, 2.2vw, 28px); line-height: 1.12; }
 .card h3 + p { margin-top: 10px; }
 .card p { max-width: 58ch; }
+.card a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.card:nth-child(4) { rotate: 1.4deg; clip-path: var(--cut-d); }
 .card--stat { display: flex; align-items: center; gap: 22px; width: min(100%, 520px); }
 .card--stat .big { font-size: clamp(72px, 9vw, 120px); line-height: .8; color: var(--rojo); letter-spacing: -.04em; }
 @media (min-width: 1180px) {
@@ -716,7 +706,7 @@ html:not(.js) .lang[data-lv="B1"] i:nth-child(-n+3),
 .reel:nth-child(2) { rotate: 4deg; margin-top: 48px; }
 .reel:nth-child(3) { rotate: -2deg; margin-top: 14px; }
 .reel::after { content: ""; position: absolute; right: 12px; bottom: 12px; width: 26px; height: 30px; background: var(--rojo); clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.reel.is-empty::after { display: none; }
+.reel.is-empty { display: none; }
 
 /* ============================================================
    CONTACTO · tarjeta de aviso
@@ -770,25 +760,9 @@ html[data-lang="en"][data-screen="contacto"] .chip__opt[data-opt="en"] { backgro
    ============================================================ */
 .media { position: relative; display: block; margin: 0; padding: 0; border: 0; background: var(--negro); color: var(--blanco); cursor: zoom-in; overflow: hidden; }
 .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.media__ph {
-  position: absolute; inset: 0; display: none; place-items: center; padding: 16px; text-align: center;
-  background-color: var(--negro);
-  background-image: radial-gradient(circle, var(--rojo-oscuro) 2.4px, transparent 2.8px);
-  background-size: 11px 11px;
-}
-.media__ph > span { padding: 6px 12px; background: var(--rojo); color: var(--blanco); transform: skewX(var(--skew)) rotate(-4deg); font-size: 16px; line-height: 1.2; }
 .media.is-empty { cursor: default; }
 .media.is-empty video { display: none; }
-.media.is-empty .media__ph { display: grid; }
-.media:not(.is-empty):hover { box-shadow: 0 0 0 5px var(--negro), 10px 10px 0 5px var(--blanco); }
-
-.lightbox {
-  position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 64px 16px 24px;
-  background-color: rgba(0, 0, 0, .94);
-  background-image: radial-gradient(circle, rgba(230, 0, 18, .35) 2px, transparent 2.4px);
-  background-size: 12px 12px;
-}
-.lightbox[hidden] { display: none; }
+.media.is-empty .lightbox[hidden] { display: none; }
 .lightbox__frame { background: var(--negro); box-shadow: 0 0 0 6px var(--blanco), 16px 16px 0 6px var(--rojo); rotate: -1.5deg; }
 .lightbox__frame video { display: block; max-width: calc(100vw - 56px); max-height: calc(100dvh - 130px); }
 .lightbox__close { position: absolute; top: 14px; right: var(--gutter); }
@@ -849,11 +823,10 @@ html:not(.js) .wipe, html:not(.js) .menu__keys, html:not(.js) .back { display: n
   .cal__list li:nth-child(n) { margin-left: 0; }
   .cal__axis { grid-column: 1; }
 
-  .mis { grid-template-columns: minmax(0, 1fr); grid-template-areas: "target" "report" "done"; gap: 44px; }
+  .mis { grid-template-columns: minmax(0, 1fr); grid-template-areas: "target" "report" "done" "proj"; gap: 44px; }
   .mis__target { padding: 6px 20px 24px; }
   .mis__inputs { grid-template-columns: minmax(0, 1fr); }
   .mis__done { margin-right: 0; padding: 24px 20px; }
-  .mission__screen { box-shadow: 0 0 0 4px var(--blanco), 8px 8px 0 4px var(--negro); }
   .chart-card { padding: 16px 14px; }
 
   .conf__row:nth-child(n) { margin-left: 0; }
@@ -1136,11 +1109,6 @@ html:not(.js) .wipe, html:not(.js) .menu__keys, html:not(.js) .back { display: n
     background: var(--rojo); color: var(--blanco);
     font-size: 13px;
   }
-  .panel--mas .reel .media__ph::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .06) 0 2px, transparent 2px 5px);
-  }
-  .panel--mas .reel .media__ph > span { font-size: 14px; }
 
   /* nubes y papelitos de la pantalla de resultados (los crea el JS) */
   .panel > .fx { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
